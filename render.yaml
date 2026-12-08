@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: drama-key-manager
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn bot:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_DATABASE
+        value: drama_key_manager
+      - key: COOKIE_SECURE
+        value: "true"
