@@ -20,7 +20,7 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', S
 
 MONGO_URI = os.getenv('MONGODB_URI', '').strip()
 DB_NAME = os.getenv('MONGODB_DATABASE', 'drama_keys').strip()
-client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=8000) if MONGO_URI else None
+client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=8000, tz_aware=True) if MONGO_URI else None
 db = client[DB_NAME] if client else None
 if db is not None:
     try:
